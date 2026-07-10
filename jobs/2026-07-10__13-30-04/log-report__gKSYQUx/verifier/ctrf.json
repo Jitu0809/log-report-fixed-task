@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 4,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783670430.0487816,
+            "stop": 1783670430.169886
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.0018870799995056586,
+                "start": 1783670430.1086524,
+                "stop": 1783670430.1120503,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_is_valid_json",
+                "status": "passed",
+                "duration": 0.0016944889976002742,
+                "start": 1783670430.1127646,
+                "stop": 1783670430.1157255,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0033297460031462833,
+                "start": 1783670430.1162481,
+                "stop": 1783670430.1620188,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests():\n        \"\"\"Criterion 3: total_requests matches the number of log lines.\"\"\"\n        data = json.loads(REPORT_PATH.read_text())\n>       assert data.get(\"total_requests\") == 6, f\"expected 6, got {data.get('total_requests')}\"\nE       AssertionError: expected 6, got 161\nE       assert 161 == 6\nE        +  where 161 = <built-in method get of dict object at 0x799cce54ce00>('total_requests')\nE        +    where <built-in method get of dict object at 0x799cce54ce00> = {'top_path': '/index.html', 'total_requests': 161, 'unique_ips': 3}.get\n\n/tests/test_outputs.py:17: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips",
+                "status": "passed",
+                "duration": 0.001455342000554083,
+                "start": 1783670430.1626754,
+                "stop": 1783670430.1653776,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_top_path",
+                "status": "passed",
+                "duration": 0.0013654079994012136,
+                "start": 1783670430.1659043,
+                "stop": 1783670430.1683638,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}
